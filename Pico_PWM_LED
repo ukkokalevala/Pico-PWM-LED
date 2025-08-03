@@ -1,0 +1,20 @@
+const int ledPin = 15;      // LED connected to GPIO15
+int brightness = 0;         // Brightness value (0 to 255)
+int fadeAmount = 5;         // Fade increment
+
+void setup() {
+  pinMode(ledPin, OUTPUT);  // Set pin as output
+}
+
+void loop() {
+  analogWrite(ledPin, brightness);  // Write PWM value to LED
+
+  brightness += fadeAmount;         // Change the brightness
+
+  // Reverse the direction at brightness limits
+  if (brightness <= 0 || brightness >= 255) {
+    fadeAmount = -fadeAmount;
+  }
+
+  delay(30);  // Delay for smooth fade effect
+}
